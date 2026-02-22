@@ -12,7 +12,7 @@ const MongoClient = mongodb.MongoClient
 let _db
 const mongoConnect = callback =>{
   MongoClient.connect(
-      'mongodb+srv://sureshudavalapati_db_user:F9mFOepuntfWSJaS@spn.6ibkpym.mongodb.net/test?retryWrites=true&w=majority',
+      'mongodb://127.0.0.1:27017/test',
       { useUnifiedTopology: true }
     )
       .then(client =>{

@@ -24,7 +24,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((req, res, next) => {
-  User.findById("6998559873060d410cd834f5")
+  User.findById("699ae4b79b4481236141aabb")
     .then(user => {
       if (user) {
         req.user = new User(user.name, user.email, user.cart, user._id);

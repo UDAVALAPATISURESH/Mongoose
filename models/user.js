@@ -36,9 +36,10 @@ class User {
 
   getCart(){
     const db = getDb();
-    if (!this.cart || !this.cart.items || this.cart.items.length === 0) {
-      return Promise.resolve([]);
-    }
+    // if (!this.cart || !this.cart.items || this.cart.items.length === 0) {
+    //   // return Promise.resolve([]);
+    //   return i.productId
+    // }
     const productIds = this.cart.items.map(i => {
       return i.productId
     })
@@ -69,6 +70,38 @@ class User {
         {$set:{cart:{item:updatedCartItems}}}
       )
 
+  }
+
+  addOrder(){
+    const db = getDb()
+    return this.getCart().then(products =>{
+      const order = {
+        items: products,
+        user:{
+          _id: new ObjectId(this._id),
+          name: this.name,
+          email: this.email
+        }
+      }
+      return db.collection('orders').insertOne(order)
+    })
+    .then(result =>{
+      this.cart ={item:[]}
+      return db
+        .collection('users')
+        .updateOne(
+          {_id: new ObjectId(this._id)},
+          {$set: {cart:{items: []}}}
+      )
+    })
+  }
+
+  getOrders(){
+    const db = getDb()
+    return db
+    .collection('orders')
+    .find({'user._id': new ObjectId(this._id)})
+    .toArray()
   }
   static findById(userId){
     const db = getDb()
